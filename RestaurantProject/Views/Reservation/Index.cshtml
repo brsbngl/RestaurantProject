@@ -1,0 +1,94 @@
+﻿@using RestaurantProject.DTOs.ReservationDtos
+@model CreateReservationDto
+@{
+    ViewData["Title"] = "Rezervasyon Oluştur";
+    Layout = "~/Views/Shared/_UILayout.cshtml";
+}
+
+<div class="breadcrumb-area bg-cover text-center text-light" style="background-image: url(/source/assets/img/shape/11.jpg);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12">
+                <br /><br />
+                <h1>Online Rezervasyon</h1>
+                <ul class="breadcrumb">
+                    <li><a href="/Default/Index"><i class="fas fa-home"></i> Ana Sayfa</a></li>
+                    <li>Rezervasyon</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="reservation-style-one-area default-padding">
+    <div class="container">
+        <div class="reservation-style-one-items bg-dark text-light wow fadeInUp">
+            <div class="row">
+                <div class="col-xl-6 col-lg-5 reservation-thumb">
+                    <img src="https://www.ugurdizayn.com/images/restaurant-projeleri/restoran-projeleri-restaurant-projeleri-restaurant-masa-sandalye-21881.webp" alt="Görsel Bulunamadı">
+                    <div class="icon">
+                        <img src="/source/assets/img/icon/1.png" alt="Görsel Bulunamadı">
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-7 reservation-info">
+                    <h4 class="sub-heading">Rezervasyon Yapın</h4>
+                    <h2 class="title">Eşsiz Bir Akşam Yemeği</h2>
+
+                    <form action="/Reservation/Index" method="post">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label>İsim Soyisim</label>
+                                    <input class="form-control" name="NameSurname" placeholder="Adınız Soyadınız" type="text">
+                                    <span asp-validation-for="NameSurname" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label for="phone">Telefon Numarası</label>
+                                    <input class="form-control" id="phone" name="PhoneNo" placeholder="05XX XXX XX XX" type="text">
+                                    <span asp-validation-for="PhoneNo" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label for="subject">Kişi Sayısı</label>
+                                    <select name="PeopleCount" class="form-control">
+                                        <option value="1">1 Kişi</option>
+                                        <option value="2">2 Kişi</option>
+                                        <option value="3">3 Kişi</option>
+                                        <option value="4">4 Kişi</option>
+                                        <option value="5">5 Kişi</option>
+                                        <option value="6">6 Kişi</option>
+                                        <option value="7">7+ Kişi</option>
+                                        
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label for="date">Tarih ve Saat</label>
+                                    <input type="datetime-local" class="form-control" id="date" name="ReservationTime" required>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <button type="submit" name="submit" id="submit">
+                                    Rezervasyonu Tamamla
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

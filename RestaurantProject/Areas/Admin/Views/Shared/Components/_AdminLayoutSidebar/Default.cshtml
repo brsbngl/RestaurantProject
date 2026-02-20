@@ -1,0 +1,66 @@
+﻿@*
+    Admin Sidebar 
+*@
+<aside class="flex w-64 flex-col border-r border-gray-200 dark:border-gray-800 text-white" style="background-color: #8B1538;">
+    <div class="flex h-full min-h-0 flex-col justify-between p-4">
+        <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-3 px-3 py-2">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-10" data-alt="Abstract blue geometric logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWxxP9eHwc0SevhcYfSxOMvFt_DdXPE5FsJIC8lxouie584KHDvEucXGKI5d-52r-UmwG3FuyWTn3vqw_VDh--oK0-pOPXkFavCNkjZCrrJHI6i7j2F1ei5u6oSN8PSaddQtxtVayl4QOqDObcOBZ8iPaJtOcAUQoe-HzxPuwhiWtS7BUTWDz4MEUTaUeKNl5c7-_MpgXXqwnRB-fKB5h7mz1XM5lGbL3Nm9Mro8Y5BOcuMXMblIj76KlcT0nkvRXnMbV413zVLn0");'></div>
+                <div class="flex flex-col">
+                    <h1 class="text-white text-base font-bold leading-normal">Foodu</h1>
+                    <p class="text-gray-300 text-sm font-normal leading-normal">Admin Paneli</p>
+                </div>
+            </div>
+            <nav class="flex flex-col gap-2 pt-4">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "About" ? "bg-white/20" : "")" href="/Admin/About/Index">
+                    <span class="material-symbols-outlined">info</span>
+                    <p class="text-sm font-medium leading-normal">Hakkımızda</p>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "Blog" ? "bg-white/20" : "")" href="/Admin/Blog/Index">
+                    <span class="material-symbols-outlined">article</span>
+                    <p class="text-sm font-medium leading-normal">Blog</p>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "BlogComment" ? "bg-white/20" : "")" href="/Admin/BlogComment/Index">
+                    <span class="material-symbols-outlined">comment</span>
+                    <p class="text-sm font-medium leading-normal">Blog Yorumları</p>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "Category" ? "bg-white/20" : "")" href="/Admin/Category/Index">
+                    <span class="material-symbols-outlined">list</span>
+                    <p class="text-sm font-medium leading-normal">Kategoriler</p>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "Chef" ? "bg-white/20" : "")" href="/Admin/Chef/Index">
+                    <span class="material-symbols-outlined">restaurant</span>
+                    <p class="text-sm font-medium leading-normal">Şefler</p>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "Contact" ? "bg-white/20" : "")" href="/Admin/Contact/Index">
+                    <span class="material-symbols-outlined">contact_mail</span>
+                    <p class="text-sm font-medium leading-normal">İletişim</p>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "Gallery" ? "bg-white/20" : "")" href="/Admin/Gallery/Index">
+                    <span class="material-symbols-outlined">photo_library</span>
+                    <p class="text-sm font-medium leading-normal">Galeri</p>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "Message" ? "bg-white/20" : "")" href="/Admin/Message/Index">
+                    <span class="material-symbols-outlined">mail</span>
+                    <p class="text-sm font-medium leading-normal">Mesajlar</p>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "Newsletter" ? "bg-white/20" : "")" href="/Admin/Newsletter/Index">
+                    <span class="material-symbols-outlined">newspaper</span>
+                    <p class="text-sm font-medium leading-normal">Bülten</p>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "Product" ? "bg-white/20" : "")" href="/Admin/Product/Index">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <p class="text-sm font-medium leading-normal">Ürünler</p>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "Reservation" ? "bg-white/20" : "")" href="/Admin/Reservation/Index">
+                    <span class="material-symbols-outlined">event_available</span>
+                    <p class="text-sm font-medium leading-normal">Rezervasyonlar</p>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white @(ViewContext.RouteData.Values["controller"]?.ToString() == "Testimonial" ? "bg-white/20" : "")" href="/Admin/Testimonial/Index">
+                    <span class="material-symbols-outlined">rate_review</span>
+                    <p class="text-sm font-medium leading-normal">Referanslar</p>
+                </a>
+            </nav>
+        </div>
+    </div>
+</aside>

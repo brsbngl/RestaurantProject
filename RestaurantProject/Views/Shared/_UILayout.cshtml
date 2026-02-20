@@ -1,0 +1,21 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    @await Component.InvokeAsync("_UILayoutHeadComponentPartial")
+</head>
+<body>
+    @await Component.InvokeAsync("_UILayoutHeaderComponentPartial")
+    
+    <main>
+        @RenderBody()
+    </main>
+    
+    @await Component.InvokeAsync("_UILayoutFooterComponentPartial")
+    @await Component.InvokeAsync("_UILayoutScriptComponentPartial")
+</body>
+</html>

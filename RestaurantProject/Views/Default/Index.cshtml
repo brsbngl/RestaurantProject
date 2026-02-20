@@ -1,0 +1,303 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+    <!--Head-->
+@await Component.InvokeAsync("_UILayoutHeadComponentPartial")
+
+<body>
+
+    <div class="radio-btn-light">
+        <div class="radio-inner-light"></div>
+    </div>
+
+    <!-- Start Preloader
+    ============================================= -->
+    <div id="preloader">
+        <div id="restan-preloader" class="restan-preloader">
+            <div class="animation-preloader">
+                <div class="spinner"></div>
+            </div>
+            <div class="loader">
+                <div class="row">
+                    <div class="col-3 loader-section section-left">
+                        <div class="bg"></div>
+                    </div>
+                    <div class="col-3 loader-section section-left">
+                        <div class="bg"></div>
+                    </div>
+                    <div class="col-3 loader-section section-right">
+                        <div class="bg"></div>
+                    </div>
+                    <div class="col-3 loader-section section-right">
+                        <div class="bg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Preloader -->
+    <!-- Header
+    ============================================= -->
+    @await Component.InvokeAsync("_UILayoutHeaderComponentPartial")
+    <!-- End Header -->
+    <!-- Start Banner Area
+    ============================================= -->
+    <div class="banner-area banner-style-four navigation-circle overflow-hidden bg-theme text-light bg-cover" style="background-image: url(assets/img/shape/1.jpg);">
+        <!-- Slider main container -->
+        <div class="banner-fade">
+            <!-- Additional required wrapper -->
+            <div class="swiper-wrapper">
+
+                <!-- Single Item -->
+                <div class="swiper-slide">
+                    <div class="container">
+                        <div class="content">
+                            <div class="shape">
+                                <img src="/source/assets/img/shape/23.png" alt="Image Not Found">
+                                <img src="/source/assets/img/shape/24.png" alt="Image Not Found">
+                            </div>
+                            <div class="row align-center">
+                                <div class="col-lg-6">
+                                    <h4>Mükemmel Burgerimizi<strong> Deneyin</strong></h4>
+                                    <h2>ÖZEL ÇITIR TAVUKLU BURGER</h2>
+                                    <p>
+                                       Burgerimiz bünyenizde yüksek derecede mutluluk hormonu salgılatır!
+                                    </p>
+                                    
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="thumb">
+                                        <img src="/source/assets/img/illustration/3.png" alt="Image Not Found">
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Item -->
+                <!-- Single Item -->
+                <div class="swiper-slide">
+                    <div class="container">
+                        <div class="content">
+                            <div class="shape">
+                                <img src="/source/assets/img/shape/23.png" alt="Image Not Found">
+                                <img src="/source/assets/img/shape/24.png" alt="Image Not Found">
+                            </div>
+                            <div class="row align-center">
+                                <div class="col-lg-6">
+                                    <h4>İtalyan Pizzamızı <strong>Deneyin</strong></h4>
+                                    <h2>AĞIZDA ERİYEN KAŞARI İLE </h2>
+                                    <p>
+                                        Bizim pizzamızdan bir kere yediğiniz zaman artık başka yerdeki pizzayı beğenemezsiniz.
+                                    </p>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="thumb">
+                                        <img src="/source/assets/img/illustration/pizza.png" alt="Image Not Found">
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Item -->
+
+            </div>
+
+            <!-- Navigation -->
+            <div class="swiper-nav-left">
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+
+        </div>
+    </div>
+    <!-- End Banner -->
+    <!-- Start Menu
+    ============================================= -->
+    @await Component.InvokeAsync("_HomeProductComponentPartial")
+    <!-- End Menu -->
+   
+    <!-- Start Chef Area
+    ============================================= -->
+    @await Component.InvokeAsync("_HomeChefComponentPartial")
+    <!-- End Chef Area -->
+    <!-- Start Testimonial
+    ============================================= -->
+    <div class="testimonial-style-one-area default-padding bg-gray bg-cover text-center" style="background-image: url(assets/img/shape/4.jpg);">
+        <!-- Shape -->
+        <div class="wavesshape">
+            <img class="regular-img" src="/source/assets/img/shape/16.png" alt="Shape">
+            <img class="dark-img" src="/source/assets/img/shape/16-dark-secondary.png" alt="Shape">
+        </div>
+        <!-- Shape -->
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="testimonial-style-one-carousel swiper">
+                        <!-- Additional required wrapper -->
+                        <div class="swiper-wrapper">
+                            <!-- Single item -->
+                            <div class="swiper-slide">
+                                <div class="testimonial-style-one">
+                                    <div class="item">
+                                        <div class="content">
+                                            <div class="tm-review">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <div class="provider">
+                                                <h4>Yediğim En iyi Tavuk Alfredo</h4>
+                                            </div>
+                                            <p>
+                                                "Tavuk alfredo deyince aklınızda sıradan, kremamsı bir makarna canlanıyor olabilir. Ama bu bambaşka bir şey. Tavuk o kadar yumuşak ki çatala bile gerek kalmıyor; sosun içinde saatlerce pişmiş gibi, her lifi ayrı ayrı eriyor ağzınızda."
+                                            </p>
+                                            <div class="tm-proivder-thumb">
+                                                <img src="/source/assets/img/2.jpg" alt="Image Not Found">
+                                                <img src="/source/assets/img/10.jpg" alt="Image Not Found">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Single item -->
+                            <!-- Single item -->
+                            <div class="swiper-slide">
+                                <div class="testimonial-style-one">
+                                    <div class="item">
+                                        <div class="content">
+                                            <div class="tm-review">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <div class="provider">
+                                                <h4>Pizza Çok İyiydi</h4>
+                                            </div>
+                                            <p>
+                                                "Hayatımda pek çok yerde pizza yedim — Roma'da, New York'ta. Ama bu pizzanın önüne geçen olmadı. Tabağa bile bakmaya kıyamıyorsunuz, çünkü bitmesini istemiyorsunuz. Bu bir yemek değil, bir an. Keşke her gün yiyebilsem.
+                                            <div class="tm-proivder-thumb">
+                                                <img src="/source/assets/img/6.jpg" alt="Image Not Found">
+                                                <img src="/source/assets/img/11.jpg" alt="Image Not Found">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Single item -->
+                        </div>
+
+                    </div>
+                    <!-- Navigation -->
+                    <div class="testimonial-pagination">
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Testimonial Area -->
+    <!-- Start Food Gallery
+    ============================================= -->
+    <div class="gallery-style-two-area default-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="site-heading text-center">
+                        <h4 class="sub-title">Foodu</h4>
+                        <h2 class="title split-text">Galeri</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="gallery-content-items">
+                    <div id="portfolio-grid" class="gallery-items colums-3">
+                        
+                        <!-- Single Item -->
+                        <div class="pf-item wow fadeInUp">
+                            <div class="gallery-style-one">
+                                <div class="item">
+                                        <a href="/source/assets/img/3.jpg" class="popup-gallery">
+                                        <img src="/source/assets/img/3.jpg" alt="Image Not Found">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                        <!-- Single Item -->
+                        <div class="pf-item wow fadeInUp">
+                            <div class="gallery-style-one">
+                                <div class="item">
+                                        <a href="/source/assets/img/4.jpg" class="popup-gallery">
+                                        <img src="/source/assets/img/4.jpg" alt="Image Not Found">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                        <!-- Single Item -->
+                        <div class="pf-item wow fadeInUp">
+                            <div class="gallery-style-one">
+                                <div class="item">
+                                    <a href="/source/assets/img/5.jpg" class="popup-gallery">
+                                        <img src="/source/assets/img/5.jpg" alt="Image Not Found">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                        <!-- Single Item -->
+                        <div class="pf-item wow fadeInUp">
+                            <div class="gallery-style-one">
+                                <div class="item">
+                                        <a href="/source/assets/img/7.jpg" class="popup-gallery">
+                                            <img src="/source/assets/img/7.jpg" alt="Image Not Found">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                        <!-- Single Item -->
+                        <div class="pf-item wow fadeInUp">
+                            <div class="gallery-style-one">
+                                <div class="item">
+                                        <a href="/source/assets/img/8.jpg" class="popup-gallery">
+                                            <img src="/source/assets/img/8.jpg" alt="Image Not Found">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Food Gallery -->
+  
+    <!-- Start Footer
+    ============================================= -->
+    @await Component.InvokeAsync("_UILayoutFooterComponentPartial")
+    <!-- End Footer -->
+    <!-- jQuery Frameworks
+    ============================================= -->
+    @await Component.InvokeAsync("_UILayoutScriptComponentPartial")
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+﻿@model List<RestaurantProject.DTOs.ChefDtos.ResultChefDto>
+
+<div class="chef-style-one-area default-padding bottom-less">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="site-heading text-center">
+                    <h4 class="sub-title">Şeflerimiz</h4>
+                    <h2 class="title split-text">ŞEFLERİMİZ İLE TANIŞIN</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-3 col-md-6 chef-one-single mb-30">
+                    <div class="chef-style-one-item wow fadeInUp">
+                        <div class="thumb">
+                            <img src="@item.ImageUrl" alt="Image Not Found">
+                            <ul class="chef-one-social">
+                                <li class="facebook">
+                                    <a href="@item.FacebookUrl">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                </li>
+                                <li class="twitter">
+                                    <a href="#">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                </li>
+                                <li class="twitter">
+                                    <a href="@item.LinkedinUrl">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="info">
+                            <h4><a href="/Chef/ChefDetails/@item.Id">@item.FullName</a></h4>
+                            <span>@item.Title</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

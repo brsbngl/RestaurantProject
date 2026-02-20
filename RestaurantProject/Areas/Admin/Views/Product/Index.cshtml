@@ -1,0 +1,79 @@
+﻿@using RestaurantProject.DTOs.ProductDtos
+@model List<ResultProductDto>
+@{
+    ViewData["Title"] = "Ürün Listesi";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    int count = 0;
+}
+
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1" style="color: #8B1538;">Ürün Yönetimi</h2>
+            <p class="text-muted mb-0" style="font-size: 14px;">Menüdeki ürünleri yönetin</p>
+        </div>
+        <a href="/Admin/Product/CreateProduct" class="btn btn-danger px-4"
+               style="background-color: #8B1538; border-color: #8B1538; border-radius: 10px; font-weight: 500; height: 42px; display: flex; align-items: center; gap: 8px; font-size: 14px;">
+            <i class="material-symbols-outlined" style="font-size: 20px;">add</i>
+            Yeni Ürün
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            count++;
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-card" style="border-radius: 15px; overflow: hidden; background: #ffffff;">
+                    
+                    @* Görsel Alanı - Kırılma Kontrollü *@
+                    <div class="position-relative" style="background-color: #f8f9fa;">
+                        <img src="@item.ImageUrl"
+                             class="card-img-top"
+                             alt="@item.Name"
+                             style="height: 180px; object-fit: cover;"
+                             onerror="this.src='https://placehold.co/600x400?text=Gorsel+Yok';">
+                        
+                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-dark bg-opacity-50" style="backdrop-filter: blur(4px); font-size: 11px;">#@count</span>
+                        </div>
+                        <div class="position-absolute bottom-0 end-0 m-3">
+                            <span class="badge px-3 py-2" style="background-color: #8B1538; border-radius: 8px; font-weight: 600; font-size: 13px;">
+                                @item.Price ₺
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="mb-1">
+                            <span class="fw-bold text-uppercase" style="color: #8B1538; font-size: 11px; letter-spacing: 0.5px;">
+                                @item.CategoryName
+                            </span>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color: #2c3e50; font-size: 17px;">@item.Name</h5>
+                        <p class="text-muted mb-4" style="font-size: 13px; line-height: 1.5; height: 38px; overflow: hidden;">
+                            @item.Description
+                        </p>
+
+                        @* KİBAR BUTONLAR *@
+                        <div class="d-flex gap-2 mt-auto pt-3" style="border-top: 1px solid #f8f9fa;">
+                            <a href="/Admin/Product/UpdateProduct/@item.Id"
+                                   class="btn btn-sm flex-fill d-flex align-items-center justify-content-center gap-1 py-2"
+                                   style="background-color: #fff; color: #0dcaf0; border: 1px solid #e9ecef; border-radius: 8px; font-weight: 600; font-size: 13px;">
+                                <i class="material-symbols-outlined" style="font-size: 16px;">edit</i>
+                                Düzenle
+                            </a>
+                            <a href="/Admin/Product/DeleteProduct/@item.Id"
+                                   onclick="return confirm('Silmek istediğinize emin misiniz?')"
+                                   class="btn btn-sm flex-fill d-flex align-items-center justify-content-center gap-1 py-2"
+                                   style="background-color: #fff; color: #dc3545; border: 1px solid #e9ecef; border-radius: 8px; font-weight: 600; font-size: 13px;">
+                                <i class="material-symbols-outlined" style="font-size: 16px;">delete</i>
+                                Sil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

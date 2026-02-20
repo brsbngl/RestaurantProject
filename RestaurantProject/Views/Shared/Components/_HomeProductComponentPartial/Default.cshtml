@@ -1,0 +1,91 @@
+﻿@model List<RestaurantProject.DTOs.ProductDtos.ResultProductDto>
+
+<div class="menu-style-five-area default-padding bg-cover" style="background-image: url(assets/img/shape/3.jpg);">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-5 col-lg-6">
+                <div class="thumb-style-two">
+                    <div class="fun-fact-style-two mb-40">
+                        <div class="icon">
+                            <img src="/source/assets/img/icon/2.png" alt="Image Not Found">
+                        </div>
+                        <div class="fun-fact">
+                            <div class="counter">
+                                <div class="timer" data-to="50" data-speed="2000">150</div>
+                                <div class="operator">+</div>
+                            </div>
+                            <span class="medium">Seçenek</span>
+                        </div>
+                    </div>
+                    <img class="wow fadeInLeft" src="/source/assets/img/1.jpg" alt="Image Not Found">
+                </div>
+            </div>
+            <div class="col-xl-6 offset-xl-1 col-lg-6">
+                <h4 class="sub-heading">Yemekler</h4>
+                <h2 class="title split-text">Ana Yemekler & Tatlılar</h2>
+                <div class="food-menu-style-five-items mt-65 wow fadeInUp">
+
+                    @{
+                        var categories = Model.Select(x => x.CategoryName).Distinct().ToList();
+                    }
+
+                    <ul class="nav nav-tabs food-menu-five-navs" id="myTab" role="tablist">
+                        @for (int i = 0; i < categories.Count; i++)
+                        {
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link @(i == 0 ? "active" : "")"
+                                        id="tab_@i"
+                                        data-bs-toggle="tab"
+                                        data-bs-target="#tabs_@i"
+                                        type="button"
+                                        role="tab"
+                                        aria-controls="tabs_@i"
+                                        aria-selected="@(i == 0 ? "true" : "false")">
+                                    @categories[i]
+                                </button>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="tab-content" id="myTabContent">
+                        @for (int i = 0; i < categories.Count; i++)
+                        {
+                            var categoryProducts = Model.Where(x => x.CategoryName == categories[i]).ToList();
+                            <div class="tab-pane fade @(i == 0 ? "show active" : "")"
+                                 id="tabs_@i"
+                                 role="tabpanel"
+                                 aria-labelledby="tab_@i">
+                                <ul class="meal-items style-two">
+                                    @foreach (var item in categoryProducts)
+                                    {
+                                        <li>
+                                            <div class="content">
+                                                <div class="top">
+                                                    <div class="title">
+                                                        <h4><a href="#">@item.Name</a></h4>
+                                                    </div>
+                                                    <div class="price">
+                                                        <span>@item.Price₺</span>
+                                                    </div>
+                                                </div>
+                                                <div class="bottom">
+                                                    <div class="left">
+                                                        <p>@item.Description</p>
+                                                    </div>
+                                                    <div class="right">
+                                                        <p>Ücretsiz İçecek</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

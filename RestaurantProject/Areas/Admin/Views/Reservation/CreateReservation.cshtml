@@ -1,0 +1,39 @@
+﻿@model RestaurantProject.DTOs.ReservationDtos.CreateReservationDto
+@{
+    ViewData["Title"] = "Rezervasyon Ekle";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid px-4 py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-8">
+            <div class="card border-0 shadow-sm" style="border-radius: 16px;">
+                <div class="card-body p-5">
+                    <h3 class="fw-bold mb-4" style="color: #8B1538;">Yeni Rezervasyon</h3>
+                    <form method="post" asp-action="CreateReservation">
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Telefon Numarası</label>
+                            <input type="text" asp-for="PhoneNo" class="form-control form-control-lg shadow-sm" style="border-radius: 12px; border: 2px solid #e9ecef;" placeholder="05xx xxx xx xx">
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold">Kişi Sayısı</label>
+                                    <input type="number" asp-for="PeopleCount" class="form-control form-control-lg shadow-sm" style="border-radius: 12px; border: 2px solid #e9ecef;">
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <label class="form-label fw-semibold">Tarih ve Saat</label>
+                                        <input type="datetime-local" asp-for="ReservationTime" class="form-control form-control-lg shadow-sm" style="border-radius: 12px; border: 2px solid #e9ecef;">
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex gap-3 justify-content-end pt-4">
+                                        <a href="/Admin/Reservation/Index" class="btn btn-lg px-4" style="background-color: #f8f9fa; border-radius: 12px; font-weight: 600; font-size: 15px;">İptal</a>
+                                        <button type="submit" class="btn btn-lg px-5" style="background-color: #8B1538; color: white; border-radius: 12px; font-weight: 600; font-size: 15px;">Kaydet</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>

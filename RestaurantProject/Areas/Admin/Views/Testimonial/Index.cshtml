@@ -1,0 +1,70 @@
+﻿@using RestaurantProject.DTOs.TestimonialDtos
+@model List<ResultTestimonialDto>
+@{
+    ViewData["Title"] = "Müşteri Yorumları";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1" style="color: #8B1538;">Referans Yönetimi</h2>
+            <p class="text-muted mb-0" style="font-size: 14px;">Müşteri yorumlarını ve puanlarını yönetin</p>
+        </div>
+        <a href="/Admin/Testimonial/CreateTestimonial" class="btn btn-danger px-4"
+               style="background-color: #8B1538; border-color: #8B1538; border-radius: 10px; font-weight: 500; height: 42px; display: flex; align-items: center; gap: 8px; font-size: 14px;">
+            <i class="material-symbols-outlined" style="font-size: 20px;">add</i>
+            Yeni Yorum Ekle
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-card" style="border-radius: 15px; overflow: hidden; background: #ffffff;">
+                    
+                    
+                    <div class="p-3 text-center" style="background-color: #fff5f7; border-bottom: 1px solid #ffdae0;">
+                        <div class="d-flex align-items-center justify-content-center gap-1" style="color: #FFB800;">
+                            @for (int i = 0; i < int.Parse(item.StarRate); i++)
+                            {
+                                <i class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 20px;">star</i>
+                            }
+                            @for (int i = 0; i < (5 - int.Parse(item.StarRate)); i++)
+                            {
+                                <i class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0; font-size: 20px; color: #e9ecef;">star</i>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex align-items-start gap-2 mb-2">
+                            <i class="material-symbols-outlined" style="color: #8B1538; opacity: 0.3; font-size: 32px;">format_quote</i>
+                            <h5 class="fw-bold mb-0" style="color: #2c3e50; font-size: 17px; padding-top: 8px;">@item.Title</h5>
+                        </div>
+                        
+                        <p class="text-muted mb-4" style="font-size: 13px; line-height: 1.6; font-style: italic;">
+                            "@item.Comment"
+                        </p>
+
+                       
+                        <div class="d-flex gap-2 mt-auto pt-3" style="border-top: 1px solid #f8f9fa;">
+                            <a href="/Admin/Testimonial/UpdateTestimonial/@item.Id"
+                                   class="btn btn-sm flex-fill d-flex align-items-center justify-content-center gap-1 py-2"
+                                   style="background-color: #fff; color: #0dcaf0; border: 1px solid #e9ecef; border-radius: 8px; font-weight: 600; font-size: 13px;">
+                                <i class="material-symbols-outlined" style="font-size: 16px;">edit</i> Düzenle
+                            </a>
+                            <a href="/Admin/Testimonial/DeleteTestimonial/@item.Id"
+                                   onclick="return confirm('Bu yorumu silmek istediğinize emin misiniz?')"
+                                   class="btn btn-sm flex-fill d-flex align-items-center justify-content-center gap-1 py-2"
+                                   style="background-color: #fff; color: #dc3545; border: 1px solid #e9ecef; border-radius: 8px; font-weight: 600; font-size: 13px;">
+                                <i class="material-symbols-outlined" style="font-size: 16px;">delete</i> Sil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

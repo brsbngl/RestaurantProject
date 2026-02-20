@@ -1,0 +1,73 @@
+﻿@using RestaurantProject.DTOs.MessageDtos
+@model List<ResultMessageDto>
+@{
+    ViewData["Title"] = "Mesajlar";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1" style="color: #8B1538;">Mesaj Yönetimi</h2>
+            <p class="text-muted mb-0">Gelen mesajları buradan yönetebilirsiniz</p>
+        </div>
+        <a href="/Admin/Message/CreateMessage" class="btn btn-danger px-4 py-2" style="background-color: #8B1538; border-color: #8B1538;">
+            <i class="material-symbols-outlined align-middle" style="font-size: 20px;">add</i> Yeni Ekle
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0 hover-card @(item.IsRead ? "opacity-75" : "border-start border-danger border-3")">
+                    
+                    @* SAĞ ÜST KÖŞE BUTONU *@
+                    <div style="position: absolute; top: 15px; right: 15px; z-index: 10;">
+                        <a href="/Admin/Message/ChangeStatus/@item.Id"
+                               class="btn rounded-circle d-flex align-items-center justify-content-center p-0"
+                               style="width: 35px; height: 35px; background-color: @(item.IsRead ? "#e9ecef" : "#fff5f7"); border: 1px solid @(item.IsRead ? "#dee2e6" : "#8B1538"); transition: all 0.2s;"
+                               title="@(item.IsRead ? "Okunmadı olarak işaretle" : "Okundu olarak işaretle")">
+                            <i class="material-symbols-outlined" style="font-size: 20px; color: @(item.IsRead ? "#6c757d" : "#8B1538");">
+                                @(item.IsRead ? "drafts" : "mark_email_read")
+                            </i>
+                        </a>
+                    </div>
+
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="d-flex align-items-center justify-content-center rounded-circle" style="width: 42px; height: 42px; background-color: #fff5f7; flex-shrink: 0;">
+                                    <i class="material-symbols-outlined" style="font-size: 22px; color: #8B1538;">person</i>
+                                </div>
+                                <h6 class="fw-bold mb-0" style="color: #8B1538;">@item.FullName</h6>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center gap-2 small text-muted mb-1">
+                                <i class="material-symbols-outlined" style="font-size: 16px;">mail</i> @item.Email
+                            </div>
+                            <div class="d-flex align-items-center gap-2 small text-muted">
+                                <i class="material-symbols-outlined" style="font-size: 16px;">phone</i> @item.Phone
+                            </div>
+                        </div>
+
+                        <p class="card-text text-muted flex-grow-1" style="font-size: 0.9rem; line-height: 1.6;">
+                            @(item.Content.Length > 100 ? item.Content.Substring(0, 100) + "..." : item.Content)
+                        </p>
+
+                        <div class="d-flex gap-2 mt-auto pt-3 border-top">
+                            <a href="/Admin/Message/UpdateMessage/@item.Id" class="btn btn-outline-primary btn-sm flex-fill">
+                                <i class="material-symbols-outlined align-middle" style="font-size: 18px;">edit</i> Düzenle
+                            </a>
+                            <a href="/Admin/Message/DeleteMessage/@item.Id" onclick="return confirm('Emin misiniz?')" class="btn btn-outline-danger btn-sm flex-fill">
+                                <i class="material-symbols-outlined align-middle" style="font-size: 18px;">delete</i> Sil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
